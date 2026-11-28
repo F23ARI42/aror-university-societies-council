@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AUSC · Society Interviews</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+/* Council members layout only */
+#council .mem {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+#council .mem > .mc { min-width: 0; }
+#council .mem > .mc:nth-child(1) {
+  grid-column: 2 / span 2;
+  grid-row: 1;
+  justify-self: center;
+  width: min(100%, 260px);
+}
+#council .mem > .mc:nth-child(n+2):nth-child(-n+5) {
+  grid-row: 2;
+}
+#council .mem > .mc:nth-child(2) { grid-column: 1; }
+#council .mem > .mc:nth-child(3) { grid-column: 2; }
+#council .mem > .mc:nth-child(4) { grid-column: 3; }
+#council .mem > .mc:nth-child(5) { grid-column: 4; }
+
+@media (max-width: 760px) {
+  #council .mem {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 14px;
+  }
+  #council .mem > .mc:nth-child(1) {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: min(100%, 260px);
+  }
+  #council .mem > .mc:nth-child(2) { grid-column: 1; grid-row: 2; }
+  #council .mem > .mc:nth-child(3) { grid-column: 2; grid-row: 2; }
+  #council .mem > .mc:nth-child(4) { grid-column: 1; grid-row: 3; }
+  #council .mem > .mc:nth-child(5) { grid-column: 2; grid-row: 3; }
+}
+@media (max-width: 380px) {
+  #council .mem { grid-template-columns: 1fr; }
+  #council .mem > .mc:nth-child(n) {
+    grid-column: 1;
+    justify-self: center;
+    width: min(100%, 280px);
+  }
+  #council .mem > .mc:nth-child(1) { grid-row: 1; }
+  #council .mem > .mc:nth-child(2) { grid-row: 2; }
+  #council .mem > .mc:nth-child(3) { grid-row: 3; }
+  #council .mem > .mc:nth-child(4) { grid-row: 4; }
+  #council .mem > .mc:nth-child(5) { grid-row: 5; }
+}
+</style>
+</head>
+<body>
+<div id="ld"><div class="ldst" id="ldst"></div><div><b id="pc">0%</b><span>Opening the doors</span></div></div>
+
+<div class="bar">
+  <div class="logos">
+    <img class="aror" src="{{ url_for('static', filename='images/aror-logo.jpg') }}" alt="Aror University">
+    <a href="#home"><img src="{{ url_for('static', filename='images/ausc-logo.jpg') }}" alt="AUSC"></a>
+  </div>
+  <div class="r"><button class="ib" id="mb" type="button">Menu</button></div>
+</div>
+<div id="mn"><button class="ib" id="mx" type="button">Close</button><a href="#home">Home</a><a href="#societies">Societies</a><a href="#how">How it works</a><a href="#panel">Panel</a><a href="#council">Council</a><a href="#societies">Apply</a></div>
+
+<main>
+<section class="hero" id="home">
+  <div>
+    <div class="tag">Aror University Student Council</div>
+    <h1>Hi! I want to join the<br><span class="cal"><span class="cal__pg" id="cpg"></span></span> society.</h1>
+    <div class="row"><a class="btn" href="#societies">Apply now</a><a class="btn ghost" href="#how">How it works</a></div>
+    <div class="stat"><span><i></i>Interviews open</span><span>Open to all students</span><span>Scroll to explore ↓</span></div>
+  </div>
+  <div class="pw"><div class="idc" id="idc">
+    <div class="t">Interview pass</div>
+    <img class="lg" src="{{ url_for('static', filename='images/ausc-logo.jpg') }}" alt="AUSC">
+    <div class="yr">2026-2027</div>
+    <div><h3>AUSC</h3><div class="t">Click to enter</div></div>
+  </div></div>
+</section>
+
+<section id="societies">
+  <div class="tag">Societies</div>
+  <h2>Magic happens<br>behind the doors</h2>
+  <p class="sub">One door for every society. Swipe along the wall and open yours →</p>
+  <div class="wall" id="wall"></div>
+</section>
+
+<section id="how">
+  <div class="how">
+    <div class="stk"><div class="tag">How it works</div><h2>Let us go step by step.</h2><div class="cnt"><span class="dg"><i id="dgA"></i></span><span class="dg"><i id="dgB" style="--d:1"></i></span><small>/04</small></div></div>
+    <div id="sts"><div class="rail"><i id="dot"></i></div>
+      <div class="st"><div class="tag">Step 01</div><h3>Open a door</h3><p>Open the door of the society you want to join.</p></div>
+      <div class="st"><div class="tag">Step 02</div><h3>Fill the form</h3><p>Share your details, then choose a second society and a position for each society.</p></div>
+      <div class="st"><div class="tag">Step 03</div><h3>Meet the panel</h3><p>A friendly 10 minute interview at your chosen slot.</p></div>
+      <div class="st"><div class="tag">Step 04</div><h3>Get the result</h3><p>Selected members are announced on the notice board.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="tag">Interviews open</div>
+  <h2>Ready to join?<br>Let us make it happen.</h2>
+  <p>Open a society door, choose one additional society and select positions for both.</p>
+  <div class="row">
+    <a class="btn" href="#societies">Apply now</a>
+  </div>
+  <div id="shm"></div>
+</section>
+
+<!-- ===== MEET THE PANEL (1 + 4 + 1 + 4) ===== -->
+<section id="panel">
+  <h2>Meet the panel</h2>
+  <div class="panel-grid" id="panelGrid"></div>
+</section>
+
+</main>
+
+<footer>
+  <div><h4>Societies</h4><div id="fs"></div></div>
+  <div><h4>Navigate</h4><a href="#home">Home</a><a href="#societies">Societies</a><a href="#how">How it works</a><a href="#panel">Panel</a><a href="#council">Council</a></div>
+  <div class="cp">© Aror University Student Council · <a href="#home" style="display:inline">Back to top ↑</a></div>
+</footer>
+
+<div id="md" role="dialog" aria-modal="true"></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},root=document.documentElement;
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var S=[["Debate & Literary Society"],["Engineering Society"],["Computer Society"],["Sports Society"],["Community Welfare Society"],["Career Counselling & Entrepreneurial"],["Art, Music ,Design, Theatre and Dramas Society"],["AU GO Green & Aror Beautification Society"],["Tourism and Heritage"],["Aror Exhibition Society"]];
+root.setAttribute('data-theme','light');
+
+// loader
+var pills=[],cols=['#3a0a12','#4f0912','#6D0411','#8a1226','#a8283d','#f5f0eb'];
+S.slice(0,6).forEach(function(s,i){var d=document.createElement('div');d.className='pl';d.style.cssText='--k:'+i+';background:'+cols[i]+';color:'+(i>4?'#6D0411':'#fff');d.textContent=s[0];$('ldst').appendChild(d);pills.push(d)});
+var p=0,pc=$('pc'),iv=setInterval(function(){p=Math.min(100,p+Math.ceil(Math.random()*9)+3);pc.textContent=p+'%';pills.forEach(function(d,k){if(p>=k/6*100+8||p>=100)d.classList.add('on')});if(p>=100){clearInterval(iv);setTimeout(function(){$('ld').classList.add('go')},200)}},60);
+
+// menu
+$('mb').onclick=function(){$('mn').classList.add('show')};
+function cm(){$('mn').classList.remove('show')}$('mx').onclick=cm;
+document.querySelectorAll('#mn a').forEach(function(a){a.addEventListener('click',cm)});
+
+// id card tilt
+var idc=$('idc');
+idc.addEventListener('mousemove',function(e){var b=idc.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;idc.style.transform='rotateY('+x*24+'deg) rotateX('+-y*24+'deg)'});
+idc.addEventListener('mouseleave',function(){idc.style.transform=''});
+idc.addEventListener('click',function(e){if(e.target.closest('#prl'))return;location.hash='societies'});
+
+// doors + footer
+var wall=$('wall'),fs=$('fs');
+S.forEach(function(s,i){
+  var d=document.createElement('div');d.className='dw'+((i%2)?' alt':'');d.tabIndex=0;
+  d.innerHTML='<div class="cs"><div class="fr"><div class="pn"><span class="n">'+esc(s[0])+'</span><span class="k"></span></div></div></div><div class="nm">DOOR '+(i<9?'0':'')+(i+1)+'</div>';
+  function go(){if(cur)return;d.classList.add('open');setTimeout(function(){openForm(i,d)},800)}
+  d.onclick=go;d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});wall.appendChild(d);
+  var a=document.createElement('a');a.href='#societies';a.textContent=s[0];fs.appendChild(a);
+});
+// ===== Meet the Panel (1 + 4 + 1 + 4) =====
+var P=[
+ {role:'vice Chancellor,patron Chief', name:'Zahid Hussian Khand',image:'/static/images/vc.jpg'},
+ {role:'Register',   name:'Dr. Bakhtiar Ahmed Kubar',image:'/static/images/rejistar.jpg'},
+ {role:'Dean',  name:'Zameer Hussain Abro',image:'/static/images/zameer.jpg'},
+ {role:'Director Finance',   name:'Abdul Haleem',  image:'/static/images/haleem.jpg'},
+ {role:'Student Councilors',   name:'Sadaqat Hussain',  image:'/static/images/panel5.jpg'},
+ {role:'President', name:'Usama Mahar',image:'/static/images/president.jpg'},
+ {role:'vice President',   name:'Kajal',  image:'/static/images/vice-president.jpg'},
+ {role:'General Secretary',   name:'Haris Bhatti',  image:'/static/images/general_secraty.jpg'},
+ {role:'PRO',   name:'Umar',  image:'/static/images/media-head.jpg'},
+ {role:'Treasurer',   name:'Sidra', image:'/static/images/treasurer.jpg'}
+
+];
+var pgEl=$('panelGrid');
+if(pgEl){pgEl.innerHTML=P.map(function(r){
+ return '<div class="mc"><div class="av"><img src="'+esc(r.image)+'" alt="'+esc(r.name)+'" onerror="this.style.display=\'none\'"></div><h3>'+esc(r.name)+'</h3><div class="rl">'+esc(r.role)+'</div></div>'
+}).join('')}
+
+// timeline counter
+var sts=document.querySelectorAll('.st');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){sts.forEach(function(x){x.classList.remove('on')});e.target.classList.add('on');$('dgB').style.setProperty('--d',Array.prototype.indexOf.call(sts,e.target)+1)}})},{rootMargin:'-40% 0px -40% 0px'});sts.forEach(function(x){io.observe(x)})}else sts.forEach(function(x){x.classList.add('on')});
+['dgA','dgB'].forEach(function(id){$(id).innerHTML='<b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b>'});
+(function(){var r=$('sts'),dot=$('dot');function up(){var b=r.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.5-b.top)/b.height));dot.style.top=(p*100)+'%'}addEventListener('scroll',up,{passive:true});up()})();
+
+// hero flip
+var wi=0,pg=$('cpg');pg.textContent=S[0][0];
+function flip(){var nx=(wi+1)%S.length;if(matchMedia('(prefers-reduced-motion:reduce)').matches){wi=nx;pg.textContent=S[wi][0];return}
+pg.animate([{transform:'rotateX(0)'},{transform:'rotateX(-90deg)'}],{duration:420,easing:'ease-in'}).onfinish=function(){wi=nx;pg.textContent=S[wi][0];pg.animate([{transform:'rotateX(90deg)'},{transform:'rotateX(0)'}],{duration:520,easing:'cubic-bezier(.2,.8,.2,1)'})}}
+setInterval(flip,2200);
+
+// ===== Application workflow =====
+var cur=null,md=$('md'),st=null;
+var positions=['Coordinator','Treasurer'];
+function closeF(){md.classList.remove('show');md.innerHTML='';document.body.style.overflow='';if(cur){cur.classList.remove('open');cur=null}}
+function openForm(i,d){cur=d;st={opened:i,sap:'',name:'',program:'',batch:'',section:'',email:'',phone:'',cgpa:'',society1:S[i][0],position1:'',society2:'',position2:'',experience:'',reason:''};step(1);md.classList.add('show');document.body.style.overflow='hidden'}
+function frame(n,title,body,back,nextTxt){md.innerHTML='<div class="box"><div class="hd"><span>Application · Step '+n+' of 3</span><button class="ib" id="cl" type="button">Close</button></div><div class="bar2"><i style="width:'+Math.round(n/3*100)+'%"></i></div><h3>'+title+'</h3>'+body+'<div class="err" id="er" role="alert"></div><div class="nav">'+(back?'<button class="btn ghost" id="bk" type="button">Back</button>':'<span></span>')+'<button class="btn" id="nx" type="button">'+nextTxt+'</button></div></div>';$('cl').onclick=closeF}
+function val(id){var el=$(id);return el?el.value.trim():''}
+function field(label,id,placeholder,type,value,extra){return '<label>'+label+'<input id="'+id+'" type="'+(type||'text')+'" value="'+esc(value||'')+'" placeholder="'+(placeholder||'')+'" '+(extra||'')+'></label>'}
+function selectField(label,id,items,value){return '<label>'+label+'<select id="'+id+'"><option value="">Select '+label.toLowerCase()+'</option>'+items.map(function(x){return '<option value="'+esc(x)+'" '+(x===value?'selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select></label>'}
+function capture(ids){ids.forEach(function(id){st[id]=val(id)})}
+function showError(msg){$('er').textContent=msg}
+function step(n){
+ if(n===1){
+  frame(1,'Student information',
+   field('SAP ID','sap','e.g. 50000xxxx','text',st.sap,'autocomplete="off"')+
+   field('Full name','name','Your full name','text',st.name,'autocomplete="name"')+
+   field('Program','program','e.g. BS Artificial Intelligence','text',st.program)+
+   '<div class="formgrid">'+field('Batch','batch','e.g. F23','text',st.batch)+field('Section','section','e.g. A','text',st.section)+'</div>'+
+   field('Email address','email','name@example.com','email',st.email,'autocomplete="email"')+
+   field('Mobile number','phone','03XXXXXXXXX','tel',st.phone,'autocomplete="tel"')+
+   field('Current CGPA','cgpa','Minimum required: 2.20','number',st.cgpa,'min="0" max="4" step="0.01"'),false,'Next');
+  $('nx').onclick=function(){capture(['sap','name','program','batch','section','email','phone','cgpa']);if(!st.sap||!st.name||!st.program||!st.batch||!st.section||!st.email||!st.phone||!st.cgpa){showError('Please complete all student information fields.');return}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(st.email)){showError('Please enter a valid email address.');return}var c=Number(st.cgpa);if(!Number.isFinite(c)||c<2.2||c>4){showError('CGPA must be between 2.20 and 4.00. You are not eligible to submit.');return}step(2)};
+ }
+ if(n===2){
+  var names=S.map(function(x){return x[0]}).filter(function(name){return name!==st.society1});
+  frame(2,'Choose your second society',
+   '<p class="sub">Your opened door has already selected <strong>'+esc(st.society1)+'</strong>. Select your position for it. Choosing a second society is <strong>optional</strong>.</p>'+selectField('Position in '+esc(st.society1),'position1',positions,st.position1)+selectField('Second society (optional)','society2',names,st.society2)+selectField('Position in second society','position2',positions,st.position2),true,'Next');
+  $('bk').onclick=function(){capture(['society2','position1','position2']);step(1)};
+  $('nx').onclick=function(){
+   capture(['society2','position1','position2']);
+   if(!st.position1){showError('Please select a position for '+st.society1+'.');return}
+   if(st.society2&&!st.position2){showError('Please select a position for your second society.');return}
+   if(!st.society2){st.position2=''}
+   step(3)
+  };
+ }
+ if(n===3){
+  frame(3,'Experience and motivation',
+   '<label>Previous experience (optional)<textarea id="experience" rows="3" placeholder="Mention relevant skills, activities or experience">'+esc(st.experience)+'</textarea></label>'+
+   '<label>Why do you want to join these societies? <textarea id="reason" rows="4" placeholder="Tell us about your interest, ideas and contribution">'+esc(st.reason)+'</textarea></label>'+
+   '<p class="sub">Your application will be saved in the university application workbook.</p>',true,'Submit application');
+  $('bk').onclick=function(){st.experience=val('experience');st.reason=val('reason');step(2)};
+  $('nx').onclick=async function(){st.experience=val('experience');st.reason=val('reason');if(!st.reason){showError('Please explain why you want to join.');return}this.disabled=true;this.textContent='Submitting…';
+   var payload={sap_id:st.sap,full_name:st.name,program:st.program,batch:st.batch,section:st.section,email:st.email,phone:st.phone,cgpa:Number(st.cgpa),society_1:st.society1,position_1:st.position1,society_2:st.society2,position_2:st.position2,experience:st.experience,reason:st.reason};
+   try{var response=await fetch('/api/applications',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});var result=await response.json();if(!response.ok){this.disabled=false;this.textContent='Submit application';showError(result.error||'Could not submit your application. Please try again.');return}
+    md.innerHTML='<div class="box" style="text-align:center"><div style="font-size:54px">✅</div><h3>Application submitted</h3><p class="sub">Thank you, '+esc(st.name)+'. Your application has been saved successfully.</p><p><strong>Application ID:</strong> '+esc(result.application_id)+'</p><p class="sub">Keep this ID for your records. The council will contact you using your submitted contact details.</p><button class="btn" id="cl" type="button">Close</button></div>';$('cl').onclick=closeF;
+   }catch(e){this.disabled=false;this.textContent='Submit application';showError('Server connection failed. Make sure the website is running, then try again.')}};
+ }
+}
+md.addEventListener('click',function(e){if(e.target===md)closeF()});
+addEventListener('keydown',function(e){if(e.key==='Escape'){if(cur)closeF();cm()}});
+})();
+</script>
+</body>
+</html>
