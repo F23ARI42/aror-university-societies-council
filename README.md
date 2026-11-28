@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AUSC Society Application Portal
 
 ## Included project structure
@@ -54,3 +55,7 @@ The workbook is created automatically at `data\society_applications.xlsx` after 
 ## Important
 
 The JPG files included initially are labelled placeholders, not real people. Replace them with the actual authorized photos. For students using the portal from other devices, deploy this Flask project on an always-on server and share its HTTPS URL; a local `127.0.0.1` address only works on the same computer.
+=======
+# aror-university-societies-council
+A web-based student societies recruitment and application portal for Aror University, developed using Flask, HTML, CSS, and JavaScript.
+>>>>>>> 1049475a381c04e48bac4132074cc40fe9886943
